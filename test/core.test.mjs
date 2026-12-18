@@ -69,6 +69,15 @@ function isAlive(pid) {
   }
 }
 
+async function waitDead(pid, timeoutMs = 3000) {
+  const started = Date.now();
+  while (Date.now() - started < timeoutMs) {
+    if (!isAlive(pid)) return true;
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+  return !isAlive(pid);
+}
+
 function seedOwnedState(stateDir, pid, expiresAt = Date.now() + 2 * 60 * 60 * 1000) {
   fs.writeFileSync(
     path.join(stateDir, "awake.json"),
@@ -83,7 +92,7 @@ function seedOwnedState(stateDir, pid, expiresAt = Date.now() + 2 * 60 * 60 * 10
   );
 }
 
-test("acquire creates a lease; release stops the owned process and clears state", (t) => {
+test("acquire creates a lease; release stops the owned process and clears state", async (t) => {
   const { env, stateDir } = makeEnv(t);
   const dummy = spawnDummy(t);
   seedOwnedState(stateDir, dummy.pid);
@@ -102,7 +111,7 @@ test("acquire creates a lease; release stops the owned process and clears state"
   status = runCore(env, ["status"]);
   assert.equal(status.leases.length, 0);
   assert.equal(status.awake, null);
-  assert.equal(isAlive(dummy.pid), false);
+  assert.equal(await waitDead(dummy.pid), true);
 });
 
 test("acquire without PowerToys Awake still records a lease and does not crash", (t) => {
@@ -130,7 +139,7 @@ test("expired leases are removed and an owned process is stopped on reconcile", 
   const status = runCore(env, ["reconcile"]);
   assert.equal(status.leases.length, 0);
   assert.equal(status.awake, null);
-  assert.equal(isAlive(dummy.pid), false);
+  assert.equal(await waitDead(dummy.pid), true);
 });
 
 test("sync replaces only its own source leases and keeps other sources intact", (t) => {
@@ -184,13 +193,13 @@ test("status reports lease TTL and awake process info", (t) => {
   assert.equal(status.awake.remainingSeconds <= 5, true);
 });
 
-test("renewal stops the old owned process when its time limit is about to expire", (t) => {
+test("renewal stops the old owned process when its time limit is about to expire", async (t) => {
   const { env, stateDir } = makeEnv(t);
   const dummy = spawnDummy(t);
   seedOwnedState(stateDir, dummy.pid, Date.now() + 5 * 60 * 1000); // inside 15-minute renewal margin
 
   runCore(env, ["acquire", "opencode", "renew-test"]);
-  assert.equal(isAlive(dummy.pid), false);
+  assert.equal(await waitDead(dummy.pid), true);
   const status = runCore(env, ["status"]);
   assert.equal(status.leases.length, 1);
   assert.equal(status.awake, null); // replacement Awake cannot start because the test exe is intentionally missing
