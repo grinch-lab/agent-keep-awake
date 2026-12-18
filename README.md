@@ -9,9 +9,9 @@ Works with **OpenCode** and **Claude Code** on Windows and uses **PowerToys Awak
 
 > English | [Русский](README.ru.md)
 
-![agent-keep-awake demo](docs/demo.gif)
+[![agent-keep-awake demo](docs/demo.gif)](docs/demo.gif)
 
-*Stylized terminal replay of an OpenCode turn (illustrative): while the agent executes, a lease is held and `PowerToys.Awake.exe` keeps the system awake; when the turn finishes, the lease is released and Awake stops.*
+*Stylized terminal replay of an OpenCode turn (illustrative): the animation plays once and stops. Click it to reopen and replay. While the agent executes, a lease is held and `PowerToys.Awake.exe` keeps the system awake; when the turn finishes, the lease is released and Awake stops.*
 
 ## The problem
 
