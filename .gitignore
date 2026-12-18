@@ -1,0 +1,6 @@
+node_modules/
+*.log
+*.log.1
+install.json
+.DS_Store
+Thumbs.db

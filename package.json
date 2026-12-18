@@ -1,0 +1,14 @@
+{
+  "name": "agent-keep-awake",
+  "version": "0.1.0",
+  "description": "Keep Windows awake only while OpenCode or Claude Code agents are actually running, using PowerToys Awake.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
