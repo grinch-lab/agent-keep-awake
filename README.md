@@ -9,6 +9,10 @@ Works with **OpenCode** and **Claude Code** on Windows and uses **PowerToys Awak
 
 > English | [Русский](README.ru.md)
 
+![agent-keep-awake demo](docs/demo.gif)
+
+*Stylized terminal replay of an OpenCode turn (illustrative): while the agent executes, a lease is held and `PowerToys.Awake.exe` keeps the system awake; when the turn finishes, the lease is released and Awake stops.*
+
 ## The problem
 
 Windows decides that a laptop is idle when nobody touches the keyboard. An AI agent can be in the middle of a long build, test run, or tool call while the screen is locked and the terminal is in the background — and Windows happily puts the machine to sleep. PowerToys Awake, Caffeine and Amphetamine can hold sleep, but they only do it while you remember to keep them on.
